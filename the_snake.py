@@ -25,6 +25,8 @@ SNAKE_COLOR = (0, 255, 0)
 
 SPEED = 20
 
+clock = pg.time.Clock()
+
 KEY_TO_DIRECTION = {
     pg.K_UP: UP,
     pg.K_DOWN: DOWN,
@@ -75,8 +77,8 @@ class Apple(GameObject):
         """Создаёт яблоко и размещает его в случайной точке.
 
         Args:
-            occupied_positions: Список занятых позиций,
-            куда яблоко не должно попасть.
+            occupied_positions: Список занятых позиций, куда яблоко
+                не должно попасть.
             body_color: Цвет яблока (по умолчанию — красный).
         """
         super().__init__(body_color)
@@ -170,7 +172,7 @@ class Snake(GameObject):
             self.draw_cell(
                 self.last,
                 BOARD_BACKGROUND_COLOR,
-                border_color=None
+                border_color=None,
             )
 
     def draw(self):
@@ -204,7 +206,6 @@ def handle_keys(game_object):
 
 def main():
     """Точка входа в игру. Запускает игровой цикл."""
-    clock = pg.time.Clock()
     snake = Snake()
     apple = Apple(occupied_positions=snake.positions)
     score = 0
