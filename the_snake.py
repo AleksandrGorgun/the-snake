@@ -1,12 +1,12 @@
 """Игра «Змейка» на PyGame: игровое поле, яблоко и змейка."""
 from random import choice, randint
-import pygame
+import pygame as pg
 
 
-pygame.init()
+pg.init()
 SCREEN_WIDTH, SCREEN_HEIGHT = 640, 480
-screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
-pygame.display.set_caption("Змейка")
+screen = pg.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
+pg.display.set_caption("Змейка")
 
 GRID_SIZE = 20
 GRID_WIDTH = SCREEN_WIDTH // GRID_SIZE
@@ -25,10 +25,10 @@ SNAKE_COLOR = (0, 255, 0)
 SPEED = 20
 
 KEY_TO_DIRECTION = {
-    pygame.K_UP: UP,
-    pygame.K_DOWN: DOWN,
-    pygame.K_LEFT: LEFT,
-    pygame.K_RIGHT: RIGHT,
+    pg.K_UP: UP,
+    pg.K_DOWN: DOWN,
+    pg.K_LEFT: LEFT,
+    pg.K_RIGHT: RIGHT,
 }
 
 VALID_KEYS = {key for key in KEY_TO_DIRECTION}
@@ -54,10 +54,10 @@ class GameObject:
             fill_color: Цвет заливки в формате RGB.
             border_color: Цвет границы. Если None, граница не рисуется.
         """
-        rect = pygame.Rect(position, (GRID_SIZE, GRID_SIZE))
-        pygame.draw.rect(screen, fill_color, rect)
+        rect = pg.Rect(position, (GRID_SIZE, GRID_SIZE))
+        pg.draw.rect(screen, fill_color, rect)
         if border_color is not None:
-            pygame.draw.rect(screen, border_color, rect, 1)
+            pg.draw.rect(screen, border_color, rect, 1)
 
     def draw(self):
         """Отрисовывает весь игровой объект."""
@@ -89,8 +89,8 @@ class Apple(GameObject):
                 randint(0, GRID_HEIGHT - 1) * GRID_SIZE,
             )
             if (
-                occupied_positions is None or
-                new_position not in occupied_positions
+                occupied_positions is None
+                or new_position not in occupied_positions
             ):
                 self.position = new_position
                 break
@@ -183,16 +183,16 @@ def handle_keys(game_object):
     """Обрабатывает события ввода и обновляет направление змейки."""
     new_direction = None
 
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
+    for event in pg.event.get():
+        if event.type == pg.QUIT:
+            pg.quit()
             raise SystemExit
 
-        if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
-            pygame.quit()
+        if event.type == pg.KEYDOWN and event.key == pg.K_ESCAPE:
+            pg.quit()
             raise SystemExit
 
-        if event.type != pygame.KEYDOWN:
+        if event.type != pg.KEYDOWN:
             continue
 
         if event.key in VALID_KEYS:
@@ -203,7 +203,7 @@ def handle_keys(game_object):
 
 def main():
     """Точка входа в игру. Запускает игровой цикл."""
-    clock = pygame.time.Clock()
+    clock = pg.time.Clock()
     snake = Snake()
     apple = Apple(occupied_positions=snake.positions)
     score = 0
@@ -211,7 +211,7 @@ def main():
     screen.fill(BOARD_BACKGROUND_COLOR)
     apple.draw()
     snake.draw()
-    pygame.display.update()
+    pg.display.update()
 
     while True:
         clock.tick(SPEED)
@@ -224,17 +224,17 @@ def main():
             snake.length += 1
             score += 1
             apple.randomize_position(snake.positions)
-            pygame.display.set_caption(f"Змейка | Очки: {score}")
+            pg.display.set_caption(f"Змейка | Очки: {score}")
         elif snake.get_head_position() in snake.positions[1:]:
             snake.reset()
             apple.randomize_position(snake.positions)
             score = 0
-            pygame.display.set_caption(f"Змейка | Очки: {score}")
+            pg.display.set_caption(f"Змейка | Очки: {score}")
 
             screen.fill(BOARD_BACKGROUND_COLOR)
             apple.draw()
             snake.draw()
-            pygame.display.update()
+            pg.display.update()
             continue
 
         snake.draw_head()
@@ -242,7 +242,7 @@ def main():
             snake.erase_tail()
 
         apple.draw()
-        pygame.display.update()
+        pg.display.update()
 
 
 if __name__ == "__main__":
