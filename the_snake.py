@@ -4,7 +4,6 @@ from random import choice, randint
 
 import pygame as pg
 
-
 pg.init()
 SCREEN_WIDTH, SCREEN_HEIGHT = 640, 480
 screen = pg.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
