@@ -1,12 +1,14 @@
 """Игра «Змейка» на PyGame: игровое поле, яблоко и змейка."""
+
 from random import choice, randint
+
 import pygame as pg
 
 
 pg.init()
 SCREEN_WIDTH, SCREEN_HEIGHT = 640, 480
 screen = pg.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), 0, 32)
-pg.display.set_caption("Змейка")
+pg.display.set_caption('Змейка')
 
 GRID_SIZE = 20
 GRID_WIDTH = SCREEN_WIDTH // GRID_SIZE
@@ -62,8 +64,8 @@ class GameObject:
     def draw(self):
         """Отрисовывает весь игровой объект."""
         raise NotImplementedError(
-            f"Метод draw() должен быть реализован в классе "
-            f"{self.__class__.__name__}"
+            f'Метод draw() должен быть реализован в классе '
+            f'{self.__class__.__name__}'
         )
 
 
@@ -224,12 +226,12 @@ def main():
             snake.length += 1
             score += 1
             apple.randomize_position(snake.positions)
-            pg.display.set_caption(f"Змейка | Очки: {score}")
+            pg.display.set_caption(f'Змейка | Очки: {score}')
         elif snake.get_head_position() in snake.positions[1:]:
             snake.reset()
             apple.randomize_position(snake.positions)
             score = 0
-            pg.display.set_caption(f"Змейка | Очки: {score}")
+            pg.display.set_caption(f'Змейка | Очки: {score}')
 
             screen.fill(BOARD_BACKGROUND_COLOR)
             apple.draw()
@@ -245,5 +247,5 @@ def main():
         pg.display.update()
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
